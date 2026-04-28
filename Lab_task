@@ -1,0 +1,26 @@
+1]import re
+
+passwords = input().split(",")
+
+for p in passwords:
+    if (re.fullmatch(r'\w{6,12}', p) and
+        re.search(r'[a-z]', p) and
+        re.search(r'[A-Z]', p) and
+        re.search(r'\d', p) and
+        re.search(r'[$#@]', p)):
+
+        print(p, end=",")
+
+
+2]import re
+
+numbers = [
+"1-770-736-8031 x56442",
+"(254)954-1289",
+"123-456-7890",
+"abc123"
+]
+
+for n in numbers:
+    if re.search(r'\d{3}[- ]?\d{3}[- ]?\d{4}', n):
+        print(n)
